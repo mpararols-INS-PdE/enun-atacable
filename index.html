@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activitat: Introducció a les interfícies amb Atacable (Java)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Introducció a les interfícies amb <code>Atacable</code></h1>
+        <p class="subtitle">Activitat pràctica guiada per entendre la diferència entre herència i interfícies dins del projecte de personatges</p>
+    </header>
+
+    <div class="container">
+
+        <section class="card intro-card">
+            <h2>Contextualització</h2>
+            <p>Fins ara heu treballat el projecte utilitzant una jerarquia de classes basada en <code>Personatge</code> i les seves subclasses (<code>Guerrer</code>, <code>Mag</code>, <code>Arquer</code>). Aquest disseny és útil perquè permet compartir atributs i comportaments comuns entre tots els personatges.</p>
+            <p>Ara bé, dins del joc hi ha <strong>comportaments</strong> que <strong>no són exclusius d'un tipus concret d'objecte</strong>, sinó que poden aparèixer en elements molt diferents. Per exemple, no només un personatge pot rebre dany: també podria rebre dany una <strong>diana d'entrenament</strong>, un <strong>mur</strong> o qualsevol altre objecte del joc.</p>
+            <p>En aquesta activitat fareu una petita evolució del disseny per introduir el concepte d'<strong>interfície</strong>. La idea principal és entendre que:</p>
+            <ul>
+                <li>una <strong>classe abstracta</strong> serveix per representar allò que un objecte <strong>és</strong></li>
+                <li>una <strong>interfície</strong> serveix per representar allò que un objecte <strong>sap fer</strong> o <strong>quina capacitat té</strong></li>
+            </ul>
+            <p>Per tant, treballareu amb una interfície anomenada <code>Atacable</code>, que representarà qualsevol element capaç de <strong>rebre dany</strong>.</p>
+        </section>
+
+        <section class="card intro-card">
+            <h2>Objectius d'aprenentatge</h2>
+            <p class="phase-intro">Els objectius estan agrupats per competències perquè es vegi més clar què practicareu al llarg de l'activitat.</p>
+            <div class="objectives-grid">
+                <article class="objective-card">
+                    <h3>Diferenciar herència i interfícies</h3>
+                    <p>Entendre quan té sentit utilitzar una superclasse i quan convé definir una interfície.</p>
+                </article>
+                <article class="objective-card">
+                    <h3>Detectar comportaments transversals</h3>
+                    <p>Identificar funcionalitats que poden compartir classes molt diferents sense necessitat de formar part de la mateixa jerarquia.</p>
+                </article>
+                <article class="objective-card">
+                    <h3>Reestructurar un disseny existent</h3>
+                    <p>Modificar un projecte ja començat per fer-lo més flexible sense perdre la simplicitat del model.</p>
+                </article>
+                <article class="objective-card">
+                    <h3>Aplicar polimorfisme amb interfícies</h3>
+                    <p>Treballar amb variables, paràmetres i col·leccions definides a partir d'una interfície.</p>
+                </article>
+            </div>
+        </section>
+
+        <details class="card" data-accordion-group="phases" open>
+            <summary class="phase-summary">
+                <div class="phase-heading">
+                    <span class="phase-badge">FASE 1</span>
+                    <h2>Anàlisi del disseny actual</h2>
+                </div>
+            </summary>
+            <div class="phase-content">
+                <p class="phase-intro">Abans de fer canvis, reviseu el projecte actual i observeu quin paper juga la classe <code>Personatge</code>.</p>
+                <p>Actualment, <code>Personatge</code> concentra atributs com <code>nom</code>, <code>vida</code> i <code>nivell</code>, i també inclou comportaments relacionats amb el combat.</p>
+                <h3>Tasques d'anàlisi</h3>
+                <ol>
+                    <li>Quines parts de <code>Personatge</code> descriuen clarament què és un personatge?</li>
+                    <li>Quin comportament del combat podria tenir sentit també en altres elements del joc?</li>
+                    <li>Té sentit dir que una diana d'entrenament és un <code>Personatge</code>? Per què?</li>
+                    <li>Té sentit dir que una diana d'entrenament és <code>Atacable</code>? Per què?</li>
+                </ol>
+                <div class="optional-hint">
+                    <p><strong>Idea clau:</strong> no tot el que pot rebre dany ha de ser un personatge.</p>
+                </div>
+            </div>
+        </details>
+
+        <details class="card" data-accordion-group="phases">
+            <summary class="phase-summary">
+                <div class="phase-heading">
+                    <span class="phase-badge">FASE 2</span>
+                    <h2>Disseny de la interfície <code>Atacable</code></h2>
+                </div>
+            </summary>
+            <div class="phase-content">
+                <p class="phase-intro">En aquesta fase heu de definir la nova interfície del sistema.</p>
+                <p>La interfície <code>Atacable</code> ha de representar qualsevol element que pugui rebre un atac o un dany.</p>
+                <h3>Proposta de responsabilitats</h3>
+                <p>La interfície podria incloure comportaments com aquests:</p>
+                <ul>
+                    <li><code>void rebreDany(int dany)</code></li>
+                    <li><code>boolean potRebreDany()</code> o bé <code>boolean estaViu()</code> segons el nom que decidiu utilitzar</li>
+                </ul>
+                <h3>Reflexió de disseny</h3>
+                <p>Abans d'implementar-la, decidiu:</p>
+                <ol>
+                    <li>Quins mètodes són realment propis del contracte <code>Atacable</code>?</li>
+                    <li>Quins mètodes haurien de continuar dins de <code>Personatge</code>?</li>
+                    <li>És millor mantenir el nom <code>estaViu()</code> o buscar-ne un de més general?</li>
+                </ol>
+                <div class="optional-hint">
+                    <p><strong>Consell:</strong> si voleu que la interfície pugui servir tant per a personatges com per a objectes, pot ser més clar utilitzar un nom neutral com <code>estaOperatiu()</code>, <code>estaActiu()</code> o <code>estaDestruit()</code>.</p>
+                </div>
+            </div>
+        </details>
+
+        <details class="card" data-accordion-group="phases">
+            <summary class="phase-summary">
+                <div class="phase-heading">
+                    <span class="phase-badge">FASE 3</span>
+                    <h2>Adaptació dels personatges</h2>
+                </div>
+            </summary>
+            <div class="phase-content">
+                <p class="phase-intro">Ara heu de fer que els personatges passin a treballar també amb la nova interfície.</p>
+                <p>La classe <code>Personatge</code> hauria de continuar existint com a superclasse dels aventurers del joc, però ja no com a únic lloc on viu la idea de "rebre dany".</p>
+                <h3>Objectiu d'aquesta fase</h3>
+                <ul>
+                    <li>Fer que <code>Personatge</code> implementi la interfície <code>Atacable</code></li>
+                    <li>Revisar si el mètode <code>rebreDany(...)</code> ha de continuar definit a <code>Personatge</code></li>
+                    <li>Decidir quina part del comportament depèn de la jerarquia i quina depèn de la interfície</li>
+                </ul>
+                <h3>Preguntes de reflexió</h3>
+                <ol>
+                    <li>Per què <code>Personatge</code> continua tenint sentit com a classe abstracta?</li>
+                    <li>Quin avantatge té dir que un personatge és també <code>Atacable</code>?</li>
+                    <li>En quin sentit la interfície no substitueix la superclasse, sinó que la complementa?</li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="card" data-accordion-group="phases">
+            <summary class="phase-summary">
+                <div class="phase-heading">
+                    <span class="phase-badge">FASE 4</span>
+                    <h2>Afegir un element no personatge</h2>
+                </div>
+            </summary>
+            <div class="phase-content">
+                <p class="phase-intro">Per entendre bé el valor d'una interfície, no n'hi ha prou que només la implementin <code>Guerrer</code>, <code>Mag</code> i <code>Arquer</code>.</p>
+                <p>Heu d'afegir almenys una classe que <strong>no</strong> sigui un personatge però que sí que sigui <code>Atacable</code>.</p>
+                <h3>Exemples possibles</h3>
+                <ul>
+                    <li><code>DianaEntrenament</code></li>
+                    <li><code>MurEntrenament</code></li>
+                    <li><code>CristallMagic</code></li>
+                    <li><code>PortaFortificada</code></li>
+                </ul>
+                <h3>Requisits</h3>
+                <p>Aquest nou element:</p>
+                <ul>
+                    <li>no ha d'heretar de <code>Personatge</code></li>
+                    <li>ha de tenir algun estat intern relacionat amb la seva resistència</li>
+                    <li>ha de poder rebre dany</li>
+                    <li>ha de poder indicar si encara continua operatiu o si ha quedat destruït</li>
+                </ul>
+                <div class="optional-hint">
+                    <p><strong>Objectiu didàctic:</strong> veure clarament que compartir una interfície no implica compartir una mateixa superclasse.</p>
+                </div>
+            </div>
+        </details>
+
+        <details class="card" data-accordion-group="phases">
+            <summary class="phase-summary">
+                <div class="phase-heading">
+                    <span class="phase-badge">FASE 5</span>
+                    <h2>Modificar la lògica d'atac</h2>
+                </div>
+            </summary>
+            <div class="phase-content">
+                <p class="phase-intro">Un cop existeixi la interfície, reviseu els mètodes del combat.</p>
+                <p>Fins ara els atacs probablement treballaven amb paràmetres del tipus <code>Personatge</code>. Ara heu de valorar si hi ha mètodes que passarien a ser més flexibles si treballessin amb <code>Atacable</code>.</p>
+                <h3>Proposta</h3>
+                <p>Reflexioneu sobre si un mètode com aquest:</p>
+<pre><code>void atacar(Personatge objectiu)</code></pre>
+                <p>podria passar a ser:</p>
+<pre><code>void atacar(Atacable objectiu)</code></pre>
+                <h3>Preguntes d'anàlisi</h3>
+                <ol>
+                    <li>Què es guanya fent aquest canvi?</li>
+                    <li>Què es perd o què s'ha de vigilar?</li>
+                    <li>Podria ara un personatge atacar una diana d'entrenament?</li>
+                    <li>Quina informació necessita realment el mètode <code>atacar(...)</code> del seu objectiu?</li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="card" data-accordion-group="phases">
+            <summary class="phase-summary">
+                <div class="phase-heading">
+                    <span class="phase-badge">FASE 6</span>
+                    <h2>Programa de prova</h2>
+                </div>
+            </summary>
+            <div class="phase-content">
+                <p class="phase-intro">Prepareu un petit programa principal per comprovar que el nou disseny té sentit.</p>
+                <h3>Situacions mínimes a provar</h3>
+                <ol>
+                    <li>Crear diversos personatges i mostrar-ne la informació.</li>
+                    <li>Fer que un personatge ataqui un altre personatge.</li>
+                    <li>Fer que un personatge ataqui una <code>DianaEntrenament</code> o un altre objecte <code>Atacable</code>.</li>
+                    <li>Mostrar per consola l'estat de l'objectiu després de rebre l'atac.</li>
+                </ol>
+                <h3>Exemple de situació esperada</h3>
+<pre><code>Lira ataca la diana d'entrenament.
+La diana rep 12 punts de dany.
+Resistència restant: 18
+
+Thorin ataca Merlina.
+Merlina rep 15 punts de dany.
+Vida restant: 65</code></pre>
+            </div>
+        </details>
+
+        <details class="card" data-accordion-group="phases">
+            <summary class="phase-summary">
+                <div class="phase-heading">
+                    <span class="phase-badge">FASE 7</span>
+                    <h2>Preguntes de reflexió</h2>
+                </div>
+            </summary>
+            <div class="phase-content">
+                <p class="phase-intro">Quan el programa funcioni, respon aquestes preguntes per justificar les decisions de disseny que has pres.</p>
+                <ol>
+                    <li>Per què no és bona idea fer que tots els objectes del joc heretin directament d'una classe <code>Personatge</code>?</li>
+                    <li>Quin problema resol exactament la interfície <code>Atacable</code>?</li>
+                    <li>Quina diferència hi ha entre dir "un objecte és un <code>Personatge</code>" i dir "un objecte és <code>Atacable</code>"?</li>
+                    <li>Quins avantatges té treballar amb un paràmetre de tipus interfície en lloc d'un tipus concret?</li>
+                    <li>En aquest projecte, quin paper juga l'herència i quin paper juga la interfície?</li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="card" data-accordion-group="resources">
+            <summary class="phase-summary">
+                <div class="phase-heading">
+                    <span class="phase-badge">TEORIA</span>
+                    <h2>Herència vs interfície</h2>
+                </div>
+            </summary>
+            <div class="phase-content">
+                <p class="phase-intro">Aquest bloc us ha de servir per fixar la idea central de l'activitat.</p>
+                <ul>
+                    <li><strong>Classe abstracta:</strong> "què és"</li>
+                    <li><strong>Interfície:</strong> "què sap fer" o "quina capacitat té"</li>
+                </ul>
+                <h3>Classe abstracta</h3>
+                <p>Una classe abstracta serveix per definir una base comuna entre objectes del mateix tipus conceptual.</p>
+                <p>En aquest projecte, <code>Personatge</code> té sentit com a classe abstracta perquè:</p>
+                <ul>
+                    <li>tots els personatges tenen <code>nom</code>, <code>vida</code> i <code>nivell</code></li>
+                    <li>comparteixen una part important de comportament</li>
+                    <li>formen una mateixa família dins del domini</li>
+                </ul>
+                <h3>Interfície</h3>
+                <p>Una interfície serveix per descriure una capacitat compartida entre classes diferents.</p>
+                <p>En aquest projecte, <code>Atacable</code> té sentit perquè:</p>
+                <ul>
+                    <li>un personatge pot ser atacable</li>
+                    <li>una diana també pot ser atacable</li>
+                    <li>un mur també pot ser atacable</li>
+                    <li>aquests elements no necessiten compartir la mateixa superclasse</li>
+                </ul>
+                <h3>Idea clau</h3>
+                <ul>
+                    <li><strong>Herència:</strong> relació de tipus → "és un"</li>
+                    <li><strong>Interfície:</strong> relació de capacitat → "pot fer" o "pot rebre"</li>
+                </ul>
+                <p>Exemples:</p>
+                <ul>
+                    <li><code>Guerrer</code> <strong>és un</strong> <code>Personatge</code></li>
+                    <li><code>DianaEntrenament</code> <strong>no és un</strong> <code>Personatge</code></li>
+                    <li><code>Guerrer</code> i <code>DianaEntrenament</code> <strong>són</strong> <code>Atacable</code></li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="card bonus-card" data-accordion-group="extensions">
+            <summary class="phase-summary">
+                <div class="phase-heading">
+                    <span class="phase-badge">EXTRA</span>
+                    <h2>Reptes i ampliacions</h2>
+                </div>
+            </summary>
+            <div class="phase-content">
+                <p class="phase-intro">Si voleu anar més enllà, aquí teniu algunes extensions interessants.</p>
+                <ul>
+                    <li><strong>Nova interfície:</strong> crea <code>Curable</code> per representar elements que poden recuperar punts.</li>
+                    <li><strong>Elements mixtos:</strong> fes un objecte que sigui <code>Atacable</code> i <code>Curable</code>.</li>
+                    <li><strong>Objectius especials:</strong> crea una classe que redueixi el dany rebut abans d'aplicar-lo.</li>
+                    <li><strong>Atacants genèrics:</strong> estudia si també tindria sentit crear una interfície <code>Atacant</code>.</li>
+                    <li><strong>Llista d'objectius:</strong> prova de guardar en una mateixa col·lecció diversos elements <code>Atacable</code>.</li>
+                    <li><strong>Combat d'entrenament:</strong> crea una seqüència on els personatges practiquin contra objectes de l'acadèmia.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="card uml-card" data-accordion-group="resources">
+            <summary class="phase-summary">
+                <div class="phase-heading">
+                    <span class="phase-badge">UML</span>
+                    <h2>Proposta de disseny</h2>
+                </div>
+            </summary>
+            <div class="phase-content">
+                <p class="uml-intro">A sota tens una representació simplificada del disseny proposat per a aquesta activitat.</p>
+                <div class="mermaid-wrapper">
+                    <pre class="mermaid">
+classDiagram
+  class Atacable {
+    &lt;&lt;interface&gt;&gt;
+    + rebreDany(int)
+    + potRebreDany()
+  }
+
+  class Personatge {
+    - String nom
+    - int vida
+    - int nivell
+    + mostrarInformacio()
+    + calcularDany()
+    + atacar(Atacable)
+  }
+
+  class Guerrer
+  class Mag
+  class Arquer
+  class DianaEntrenament
+
+  Personatge ..|&gt; Atacable
+  DianaEntrenament ..|&gt; Atacable
+
+  Personatge &lt;|-- Guerrer
+  Personatge &lt;|-- Mag
+  Personatge &lt;|-- Arquer
+                    </pre>
+                </div>
+                <p class="uml-legend">Tip: el diagrama us pot ajudar a veure clarament la diferència entre herència i implementació d'interfícies.</p>
+            </div>
+        </details>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
