@@ -5,12 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Activitat: Introducció a les interfícies amb Atacable (Java)</title>
     <link rel="stylesheet" href="styles.css">
+    <link
+        id="hljs-theme"
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css"
+    >
 </head>
 <body>
 
     <header>
-        <h1>Introducció a les interfícies amb <code>Atacable</code></h1>
-        <p class="subtitle">Activitat pràctica guiada per entendre la diferència entre herència i interfícies dins del projecte de personatges</p>
+        <div class="header-inner">
+            <div class="header-copy">
+                <h1>Introducció a les interfícies amb <code>Atacable</code></h1>
+                <p class="subtitle">Activitat pràctica guiada per entendre la diferència entre herència i interfícies dins del projecte de personatges</p>
+            </div>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Canvia al tema clar">
+                <span class="theme-toggle-icon" aria-hidden="true">☀️</span>
+                <span class="theme-toggle-label">Tema clar</span>
+            </button>
+        </div>
     </header>
 
     <div class="container">
@@ -170,9 +183,9 @@
                 <p>Fins ara els atacs probablement treballaven amb paràmetres del tipus <code>Personatge</code>. Ara heu de valorar si hi ha mètodes que passarien a ser més flexibles si treballessin amb <code>Atacable</code>.</p>
                 <h3>Proposta</h3>
                 <p>Reflexioneu sobre si un mètode com aquest:</p>
-<pre><code>void atacar(Personatge objectiu)</code></pre>
+<pre><code class="language-java">void atacar(Personatge objectiu)</code></pre>
                 <p>podria passar a ser:</p>
-<pre><code>void atacar(Atacable objectiu)</code></pre>
+<pre><code class="language-java">void atacar(Atacable objectiu)</code></pre>
                 <h3>Preguntes d'anàlisi</h3>
                 <ol>
                     <li>Què es guanya fent aquest canvi?</li>
@@ -200,7 +213,7 @@
                     <li>Mostrar per consola l'estat de l'objectiu després de rebre l'atac.</li>
                 </ol>
                 <h3>Exemple de situació esperada</h3>
-<pre><code>Lira ataca la diana d'entrenament.
+<pre><code class="language-java">Lira ataca la diana d'entrenament.
 La diana rep 12 punts de dany.
 Resistència restant: 18
 
@@ -338,6 +351,8 @@ classDiagram
         </details>
 
     </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/java.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
     <script src="script.js"></script>
 </body>
